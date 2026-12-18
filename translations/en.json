@@ -23,6 +23,7 @@
 	"CONDITION_WET_SNOW": "Wet Snow",
 	"CONDITION_LIGHT_SNOW": "Light Snow",
 	"CONDITION_SNOW": "Snow",
+	"CONDITION_SNOWFALL": "Snowfall",
 	"CONDITION_SNOW_SHOWERS": "Snow Showers",
 	"CONDITION_HAIL": "Hail",
 	"CONDITION_THUNDERSTORM": "Thunderstorm",

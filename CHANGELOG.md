@@ -61,6 +61,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+- Map the Yandex Weather v3 `SNOWFALL` condition to the snow icon and add its translations. Previously `SNOWFALL` fell through to the `na` icon and showed the raw `CONDITION_SNOWFALL` label.
+- Normalize weather conditions in the Weather provider (`yandexweatherprovider.js`) before mapping so v3 enum values like `PARTLY_CLOUDY` resolve to the correct icons.
+
 ### Planned for Future Releases
 - Support for multiple locations
 - Weather alerts and warnings

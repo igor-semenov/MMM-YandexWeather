@@ -519,6 +519,7 @@ Module.register('MMM-YandexWeather', {
       'light-snow': 'snow',
       'snow': 'snow',
       'snow-showers': 'snow',
+      'snowfall': 'snow',
       'hail': 'hail',
       'thunderstorm': 'thunderstorm',
       'thunderstorm-with-rain': 'thunderstorm',

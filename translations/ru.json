@@ -23,6 +23,7 @@
 	"CONDITION_WET_SNOW": "Дождь со снегом",
 	"CONDITION_LIGHT_SNOW": "Небольшой снег",
 	"CONDITION_SNOW": "Снег",
+	"CONDITION_SNOWFALL": "Снегопад",
 	"CONDITION_SNOW_SHOWERS": "Снегопад",
 	"CONDITION_HAIL": "Град",
 	"CONDITION_THUNDERSTORM": "Гроза",
