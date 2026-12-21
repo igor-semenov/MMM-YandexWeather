@@ -20,6 +20,10 @@
 	white-space: nowrap;
 }
 
+.yandexweather .top-right .sun-event {
+	margin-top: 6px;
+}
+
 /* Current Weather Section */
 .yandexweather .current-weather {
 	margin-bottom: 20px;
