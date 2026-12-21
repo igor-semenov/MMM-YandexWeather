@@ -10,6 +10,7 @@ A [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) module for disp
 - 🌡️ **Current weather** — temperature, "feels like", wind speed/direction
 - 📅 **Daily forecast** — up to N days with min/max temperatures and icons
 - ⏰ **Hourly forecast** — configurable number of hours (disabled by default)
+- 🌅 **Sunrise/sunset** — shows the next upcoming sun event in the corner
 - 🎨 **Customizable display** — colored icons, fade effects, table size
 - 🌍 **Multi-language** — Russian and English
 - 🔒 **Rate limit protection** — built-in 30 req/day counter for free tier
@@ -93,6 +94,7 @@ Add to the `modules` array in `config/config.js`:
         maxHourlyForecastEntries: 12,     // Number of hourly entries
 
         // Display
+        showSunriseSunset: true,          // Show next sunrise/sunset event
         showFeelsLike: true,              // Show "feels like" temperature
         showWind: true,                   // Show wind speed and direction
         showDescription: true,            // Show weather condition text
@@ -119,6 +121,7 @@ Add to the `modules` array in `config/config.js`:
 | `maxNumberOfDays` | `number` | `7` | Number of forecast days to display |
 | `showHourlyForecast` | `boolean` | `false` | Show hourly forecast section |
 | `maxHourlyForecastEntries` | `number` | `12` | Number of hourly entries to display |
+| `showSunriseSunset` | `boolean` | `true` | Show the next sunrise/sunset event (top-right corner) |
 | `showFeelsLike` | `boolean` | `true` | Show "feels like" temperature |
 | `showWind` | `boolean` | `true` | Show wind speed and direction |
 | `showDescription` | `boolean` | `true` | Show weather condition description |

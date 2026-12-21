@@ -41,6 +41,9 @@ Module.register('MMM-YandexWeather', {
     // Maximum number of hours to show
     maxHourlyForecastEntries: 12,
 
+    // Show the next sunrise/sunset event (top-right, under the "Updated" stamp)
+    showSunriseSunset: true,
+
     // Show "feels like" temperature
     showFeelsLike: true,
 
@@ -294,12 +297,22 @@ Module.register('MMM-YandexWeather', {
       return wrapper
     }
 
-    // Last updated timestamp (top-right corner)
+    // Top-right corner: last updated timestamp and next sunrise/sunset
     if (this.lastUpdated) {
+      const topRight = document.createElement('div')
+      topRight.className = 'top-right'
+
       const updatedEl = document.createElement('div')
       updatedEl.className = 'last-updated dimmed xsmall'
       updatedEl.innerHTML = `${this.translate('UPDATED')} ${moment(this.lastUpdated).format('DD.MM HH:mm')}`
-      wrapper.appendChild(updatedEl)
+      topRight.appendChild(updatedEl)
+
+      const sunEventEl = this.renderSunEvent()
+      if (sunEventEl) {
+        topRight.appendChild(sunEventEl)
+      }
+
+      wrapper.appendChild(topRight)
     }
 
     // Create current weather section
@@ -388,6 +401,71 @@ Module.register('MMM-YandexWeather', {
     wrapper.appendChild(infoWrapper)
 
     return wrapper
+  },
+
+  /**
+   * Find the next upcoming sun event (sunrise or sunset)
+   *
+   * Before today's sunrise  -> today's sunrise
+   * Before today's sunset   -> today's sunset
+   * After today's sunset    -> tomorrow's sunrise
+   *
+   * @returns {object|null} { type: 'sunrise'|'sunset', time: moment } or null
+   */
+  getNextSunEvent() {
+    const days = this.forecastData && this.forecastData.days
+    if (!days || days.length === 0) {
+      return null
+    }
+
+    // Build candidate events in chronological order.
+    // Times are parsed with parseZone() so the wall-clock time from the
+    // response (in the location's own timezone) is kept regardless of the
+    // timezone the mirror itself runs in.
+    const candidates = []
+    const pushAll = (day) => {
+      if (!day) return
+      if (day.sunriseTime) {
+        candidates.push({ type: 'sunrise', time: moment.parseZone(day.sunriseTime) })
+      }
+      if (day.sunsetTime) {
+        candidates.push({ type: 'sunset', time: moment.parseZone(day.sunsetTime) })
+      }
+    }
+    pushAll(days[0])
+    pushAll(days[1])
+
+    const now = moment()
+    for (const candidate of candidates) {
+      if (candidate.time.isAfter(now)) {
+        return candidate
+      }
+    }
+    return null
+  },
+
+  /**
+   * Render the next sunrise/sunset event
+   *
+   * @returns {HTMLElement|null}
+   */
+  renderSunEvent() {
+    if (!this.config.showSunriseSunset) {
+      return null
+    }
+
+    const event = this.getNextSunEvent()
+    if (!event) {
+      return null
+    }
+
+    const el = document.createElement('div')
+    el.className = 'sun-event dimmed xsmall'
+    const iconClass = event.type === 'sunrise' ? 'wi-sunrise' : 'wi-sunset'
+    const label = this.translate(event.type === 'sunrise' ? 'SUNRISE' : 'SUNSET')
+    el.innerHTML = `<span class="wi ${iconClass}"></span> ${label} ${event.time.format('HH:mm')}`
+
+    return el
   },
 
   /**

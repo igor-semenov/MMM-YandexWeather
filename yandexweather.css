@@ -7,10 +7,15 @@
 	position: relative;
 }
 
-.yandexweather .last-updated {
+.yandexweather .top-right {
 	position: absolute;
 	top: 0;
 	right: 0;
+	text-align: right;
+}
+
+.yandexweather .top-right .last-updated,
+.yandexweather .top-right .sun-event {
 	opacity: 0.6;
 	white-space: nowrap;
 }
