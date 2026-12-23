@@ -14,13 +14,13 @@
 	text-align: right;
 }
 
-.yandexweather .top-right .last-updated,
-.yandexweather .top-right .sun-event {
+.yandexweather .top-right .last-updated {
 	opacity: 0.6;
 	white-space: nowrap;
 }
 
 .yandexweather .top-right .sun-event {
+	white-space: nowrap;
 	margin-top: 6px;
 }
 

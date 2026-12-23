@@ -460,7 +460,7 @@ Module.register('MMM-YandexWeather', {
     }
 
     const el = document.createElement('div')
-    el.className = `sun-event dimmed ${this.config.tableClass}`
+    el.className = `sun-event normal light ${this.config.tableClass}`
     const iconClass = event.type === 'sunrise' ? 'wi-sunrise' : 'wi-sunset'
     const label = this.translate(event.type === 'sunrise' ? 'SUNRISE' : 'SUNSET')
     el.innerHTML = `<span class="wi ${iconClass}"></span> ${label} ${event.time.format('HH:mm')}`
